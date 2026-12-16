@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,9 @@
 <title>Coffee Date</title>
 
 <style>
- * { box-sizing: border-box;
+
+* {
+    box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -31,7 +34,7 @@ body {
     align-items: center;
 }
 
-/* CASH REGISTER /
+/* CASH REGISTER */
 
 .machine {
     position: relative;
@@ -50,7 +53,7 @@ body {
         0 15px 25px rgba(0,0,0,0.22);
 }
 
-/ DIGITAL DISPLAY /
+/* DIGITAL DISPLAY */
 
 .screen {
     background: #142a20;
@@ -76,7 +79,7 @@ body {
     margin-top: 9px;
 }
 
-/ REGISTER KEYPAD /
+/* REGISTER KEYPAD */
 
 .keys {
     display: grid;
@@ -102,7 +105,7 @@ body {
     );
 }
 
-/ BUTTONS /
+/* BUTTONS */
 
 button {
     font-family: Arial, sans-serif;
@@ -132,7 +135,7 @@ button:active {
     cursor: default;
 }
 
-/ PRINTER SLOT /
+/* PRINTER SLOT */
 
 .slot {
     height: 12px;
@@ -142,7 +145,7 @@ button:active {
     box-shadow: inset 0 3px 6px #000;
 }
 
-/ PAPER FEED /
+/* PAPER FEED */
 
 .feed {
     position: relative;
@@ -153,7 +156,7 @@ button:active {
     margin-top: -12px;
 }
 
-/ RECEIPT PAPER /
+/* RECEIPT PAPER */
 
 .receipt {
     position: relative;
@@ -231,7 +234,7 @@ button:active {
     );
 }
 
-/ RECEIPT LOGO /
+/* RECEIPT LOGO */
 
 .logo {
     font-family: Arial, Helvetica, sans-serif;
@@ -252,7 +255,7 @@ button:active {
     margin-top: 19px;
 }
 
-/ RECEIPT DETAILS /
+/* RECEIPT DETAILS */
 
 .rule {
     border-top: 1px dashed #555;
@@ -299,7 +302,7 @@ button:active {
     margin: 13px 0;
 }
 
-/ BARCODE /
+/* BARCODE */
 
 .barcode {
     height: 48px;
@@ -326,7 +329,7 @@ button:active {
     margin-top: 24px;
 }
 
-/ CONFIRMATION BUTTON /
+/* CONFIRMATION BUTTON */
 
 .confirm {
     width: 250px;
@@ -337,7 +340,7 @@ button:active {
     box-shadow: 0 4px 8px #0002;
 }
 
-/ RED CONFIRMATION STAMP /
+/* RED CONFIRMATION STAMP */
 
 .stamp {
     display: none;
@@ -380,7 +383,7 @@ button:active {
     }
 }
 
-/ REPLAY BUTTON /
+/* REPLAY BUTTON */
 
 .replay {
     background: transparent;
@@ -393,7 +396,7 @@ button:active {
     display: none !important;
 }
 
-/ MOBILE ADJUSTMENTS */
+/* MOBILE ADJUSTMENTS */
 
 @media (max-width: 360px) {
 
@@ -440,4 +443,358 @@ button:active {
 
         </div>
 
-        <div class="k
+        <div class="keys" id="keys"></div>
+
+        <button id="actionButton">
+            Accept order
+        </button>
+
+        <div class="slot"></div>
+
+    </div>
+
+    <!-- PRINTED RECEIPT -->
+
+    <div class="feed" id="feed">
+
+        <div class="receipt" id="receipt">
+
+            <div class="logo">
+                Korn &amp; Niki
+            </div>
+
+            <div class="subtitle">
+                COFFEE DATE RECEIPT
+            </div>
+
+            <div class="date">
+                16/12/2026 &nbsp; WEDNESDAY
+                <br>
+                ORDER NO. 0016
+            </div>
+
+            <div class="rule"></div>
+
+            <div class="line">
+                <span>ITEM</span>
+                <span>QTY</span>
+            </div>
+
+            <div class="rule"></div>
+
+            <div class="line item">
+                <span>After Work Coffee</span>
+                <span>2</span>
+            </div>
+
+            <div class="line item">
+                <span>Maestro Season 2, Ep 5&amp;6</span>
+                <span>2</span>
+            </div>
+
+            <div class="remote">
+                Remote viewing
+            </div>
+
+            <div class="rule"></div>
+
+            <div class="line total">
+                <span>TOTAL:</span>
+                <span>QUALITY TIME</span>
+            </div>
+
+            <div class="line">
+                <span>PAYMENT:</span>
+                <span>DEBATABLE</span>
+            </div>
+
+            <div class="line">
+                <span>STATUS:</span>
+                <span id="receiptStatus">
+                    AWAITING CONFIRMATION
+                </span>
+            </div>
+
+            <div class="rule"></div>
+
+            <div class="thanks">
+                Thank you for choosing Niki.
+            </div>
+
+            <div class="heart">
+                ♡
+            </div>
+
+            <div class="barcode" id="barcode"></div>
+
+            <div class="number">
+                16122026
+            </div>
+
+            <div class="policy">
+                NO REFUNDS. NO RETURNS.
+            </div>
+
+            <div class="stamp" id="stamp">
+                DATE CONFIRMED
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CONFIRMATION -->
+
+    <button class="confirm" id="confirmButton" hidden>
+        Confirm order
+    </button>
+
+    <button class="replay" id="replayButton" hidden>
+        ↻ Replay
+    </button>
+
+</div>
+
+<script>
+
+/* ELEMENTS */
+
+const keys = document.getElementById("keys");
+const barcode = document.getElementById("barcode");
+
+const actionButton =
+    document.getElementById("actionButton");
+
+const confirmButton =
+    document.getElementById("confirmButton");
+
+const replayButton =
+    document.getElementById("replayButton");
+
+const displayStatus =
+    document.getElementById("displayStatus");
+
+const displaySub =
+    document.getElementById("displaySub");
+
+const receiptStatus =
+    document.getElementById("receiptStatus");
+
+const feed = document.getElementById("feed");
+const receipt = document.getElementById("receipt");
+const stamp = document.getElementById("stamp");
+
+let stage = 0;
+
+/* CREATE CASH REGISTER KEYS */
+
+for (let i = 0; i < 24; i++) {
+
+    const key = document.createElement("div");
+
+    key.className = "key";
+
+    keys.appendChild(key);
+
+}
+
+/* CREATE DECORATIVE BARCODE */
+
+for (let i = 0; i < 76; i++) {
+
+    const bar = document.createElement("i");
+
+    let width;
+
+    if (i % 7 === 0) {
+        width = 2.3;
+    } else if (i % 3 === 0) {
+        width = 0.8;
+    } else {
+        width = 1.6;
+    }
+
+    bar.style.width = width + "px";
+
+    barcode.appendChild(bar);
+
+}
+
+/* ACCEPT ORDER */
+
+actionButton.addEventListener("click", function () {
+
+    if (stage === 0) {
+
+        stage = 1;
+
+        displayStatus.textContent = "ORDER ACCEPTED";
+        displaySub.textContent = "Ready to print";
+
+        actionButton.textContent = "Print receipt";
+
+        return;
+
+    }
+
+    if (stage === 1) {
+
+        printReceipt();
+
+    }
+
+});
+
+/* PRINTING ANIMATION */
+
+function printReceipt() {
+
+    if (stage !== 1) return;
+
+    stage = 2;
+
+    actionButton.disabled = true;
+    actionButton.textContent = "Printing...";
+
+    displayStatus.textContent = "PRINTING...";
+    displaySub.textContent = "Please wait";
+
+    const paperHeight = receipt.offsetHeight;
+
+    const duration = 6500;
+
+    const startTime = performance.now();
+
+    function animate(currentTime) {
+
+        const elapsed = currentTime - startTime;
+
+        const progress = Math.min(
+            elapsed / duration,
+            1
+        );
+
+        feed.style.height =
+            (paperHeight * progress) + "px";
+
+        receipt.style.transform =
+            "translateY(" +
+            (-100 + 100 * progress) +
+            "%)";
+
+        if (progress < 1) {
+
+            requestAnimationFrame(animate);
+
+        } else {
+
+            finishPrinting();
+
+        }
+
+    }
+
+    requestAnimationFrame(animate);
+
+}
+
+/* PRINTING COMPLETE */
+
+function finishPrinting() {
+
+    stage = 3;
+
+    feed.style.height = receipt.offsetHeight + "px";
+
+    receipt.style.transform = "translateY(0)";
+
+    displayStatus.textContent = "PRINTING COMPLETE";
+
+    displaySub.textContent = "Awaiting confirmation";
+
+    actionButton.textContent = "Receipt printed";
+
+    confirmButton.hidden = false;
+
+    setTimeout(function () {
+
+        confirmButton.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+
+    }, 200);
+
+}
+
+/* CONFIRM COFFEE DATE */
+
+confirmButton.addEventListener("click", function () {
+
+    if (stage !== 3) return;
+
+    stage = 4;
+
+    receiptStatus.textContent = "CONFIRMED";
+
+    displayStatus.textContent = "DATE CONFIRMED";
+
+    displaySub.textContent = "Order confirmed";
+
+    stamp.classList.add("visible");
+
+    confirmButton.hidden = true;
+
+    replayButton.hidden = false;
+
+});
+
+/* RESET */
+
+replayButton.addEventListener("click", function () {
+
+    stage = 0;
+
+    feed.style.height = "0px";
+
+    receipt.style.transform = "translateY(-100%)";
+
+    receiptStatus.textContent = "AWAITING CONFIRMATION";
+
+    stamp.classList.remove("visible");
+
+    displayStatus.textContent = "NEW ORDER #0016";
+
+    displaySub.textContent = "1 pending order";
+
+    actionButton.disabled = false;
+
+    actionButton.textContent = "Accept order";
+
+    confirmButton.hidden = true;
+
+    replayButton.hidden = true;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+/* RESPONSIVE RECEIPT HEIGHT */
+
+window.addEventListener("resize", function () {
+
+    if (stage >= 3) {
+
+        feed.style.height = receipt.offsetHeight + "px";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
