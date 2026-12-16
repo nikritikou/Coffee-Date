@@ -2,8 +2,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <title>Coffee Date</title>
 
@@ -14,72 +15,78 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+html {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     margin: 0;
+    padding: 0;
+    width: 100%;
     min-height: 100vh;
-    min-height: 100dvh;
     background: #d6c9b9;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
     color: #292929;
 }
 
 .scene {
     width: 100%;
     max-width: 440px;
-    padding: 45px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    margin: 0 auto;
+    padding: 35px 15px 40px;
 }
 
-/* CASH REGISTER */
+/* =========================
+   CASH REGISTER
+========================= */
 
 .machine {
     position: relative;
-    z-index: 10;
-    width: 320px;
-    max-width: 100%;
-    padding: 20px 17px 12px;
+    z-index: 5;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 20px 16px 12px;
+    background: linear-gradient(145deg, #454545, #242424);
     border-radius: 20px 20px 10px 10px;
-    background: linear-gradient(
-        145deg,
-        #454545,
-        #242424
-    );
     box-shadow:
-        0 8px 0 #181818,
-        0 15px 25px rgba(0,0,0,0.22);
+        0 7px 0 #181818,
+        0 12px 25px rgba(0,0,0,0.22);
 }
 
 /* DIGITAL DISPLAY */
 
 .screen {
+    width: 100%;
+    min-height: 88px;
+    padding: 17px 5px;
     background: #142a20;
-    border: 6px solid #191919;
+    border: 5px solid #191919;
     border-radius: 8px;
-    padding: 20px 5px;
-    text-align: center;
     color: #9ce6ac;
+    text-align: center;
     font-family: "Courier New", monospace;
-    box-shadow: inset 0 3px 12px #0008;
+    box-shadow: inset 0 3px 10px rgba(0,0,0,0.5);
 }
 
 #displayStatus {
     font-size: 15px;
     font-weight: bold;
-    letter-spacing: 0.5px;
-    text-shadow: 0 0 7px #9ce6ac66;
+    line-height: 1.4;
+    text-shadow: 0 0 6px rgba(156,230,172,0.4);
 }
 
 #displaySub {
     display: block;
+    margin-top: 7px;
     font-size: 11px;
-    margin-top: 9px;
+    line-height: 1.4;
 }
 
-/* REGISTER KEYPAD */
+/* KEYPAD */
 
 .keys {
     display: grid;
@@ -91,35 +98,32 @@ body {
 .key {
     height: 19px;
     border-radius: 4px;
-    background: linear-gradient(
-        #666666,
-        #454545
-    );
+    background: linear-gradient(#666666, #454545);
     box-shadow: 0 3px 1px #171717;
 }
 
-.key:nth-child(24) {
-    background: linear-gradient(
-        #8da78f,
-        #57735c
-    );
+.key.green {
+    background: linear-gradient(#8da78f, #57735c);
 }
 
 /* BUTTONS */
 
 button {
-    font-family: Arial, sans-serif;
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
     font-weight: bold;
-    cursor: pointer;
-    border: none;
+    border: 0;
     border-radius: 7px;
-    padding: 14px;
+    padding: 14px 10px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
     touch-action: manipulation;
 }
 
 button:active {
-    transform: scale(0.98);
+    opacity: 0.8;
 }
 
 #actionButton {
@@ -131,38 +135,42 @@ button:active {
 }
 
 #actionButton:disabled {
-    opacity: 0.6;
-    cursor: default;
+    opacity: 0.7;
 }
 
 /* PRINTER SLOT */
 
 .slot {
+    width: 100%;
     height: 12px;
     background: #080808;
     border-radius: 4px;
-    border-bottom: 2px solid #555;
-    box-shadow: inset 0 3px 6px #000;
+    border-bottom: 2px solid #555555;
+    box-shadow: inset 0 3px 5px #000000;
 }
 
-/* PAPER FEED */
+/* =========================
+   PAPER PRINTING
+========================= */
 
-.feed {
+.paper-feed {
     position: relative;
-    width: 280px;
-    max-width: 90%;
+    z-index: 1;
+    width: 88%;
+    max-width: 280px;
     height: 0;
+    margin: 0 auto;
     overflow: hidden;
-    margin-top: -12px;
+    transition: height 6.5s linear;
+    -webkit-transition: height 6.5s linear;
 }
 
-/* RECEIPT PAPER */
+/* THERMAL RECEIPT */
 
 .receipt {
     position: relative;
     width: 100%;
-    padding: 30px 15px 30px;
-    color: #363630;
+    padding: 30px 14px 25px;
     background: linear-gradient(
         90deg,
         #e9e6db 0%,
@@ -170,120 +178,76 @@ button:active {
         #f8f6ed 92%,
         #e5e2d8 100%
     );
-
-    font-family: "Courier New", monospace;
-    font-size: 10.5px;
+    color: #363630;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10px;
+    line-height: 1.5;
     text-align: center;
-
-    transform: translateY(-100%);
-
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        100% 99%,
-        98% 100%,
-        96% 99%,
-        94% 100%,
-        92% 99%,
-        90% 100%,
-        88% 99%,
-        86% 100%,
-        84% 99%,
-        82% 100%,
-        80% 99%,
-        78% 100%,
-        76% 99%,
-        74% 100%,
-        72% 99%,
-        70% 100%,
-        68% 99%,
-        66% 100%,
-        64% 99%,
-        62% 100%,
-        60% 99%,
-        58% 100%,
-        56% 99%,
-        54% 100%,
-        52% 99%,
-        50% 100%,
-        48% 99%,
-        46% 100%,
-        44% 99%,
-        42% 100%,
-        40% 99%,
-        38% 100%,
-        36% 99%,
-        34% 100%,
-        32% 99%,
-        30% 100%,
-        28% 99%,
-        26% 100%,
-        24% 99%,
-        22% 100%,
-        20% 99%,
-        18% 100%,
-        16% 99%,
-        14% 100%,
-        12% 99%,
-        10% 100%,
-        8% 99%,
-        6% 100%,
-        4% 99%,
-        2% 100%,
-        0 99%
-    );
+    overflow-wrap: break-word;
 }
 
 /* RECEIPT LOGO */
 
 .logo {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 29px;
+    font-size: 28px;
     font-weight: 900;
     letter-spacing: 0.7px;
+    line-height: 1.3;
+    white-space: nowrap;
 }
 
 .subtitle {
-    font-size: 10.5px;
-    letter-spacing: 1.8px;
-    margin-top: 7px;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    margin-top: 6px;
 }
 
 .date {
-    font-size: 10.5px;
+    font-size: 10px;
     line-height: 1.8;
     margin-top: 19px;
 }
 
-/* RECEIPT DETAILS */
+/* RECEIPT SEPARATORS */
 
 .rule {
-    border-top: 1px dashed #555;
+    width: 100%;
+    border-top: 1px dashed #555555;
     margin: 13px 0;
 }
 
+/* RECEIPT ROWS */
+
 .line {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 5px;
-    text-align: left;
+    display: table;
+    table-layout: auto;
+    width: 100%;
     margin: 12px 0;
+    text-align: left;
 }
 
-.line span:last-child {
+.line .left {
+    display: table-cell;
+    vertical-align: top;
+    text-align: left;
+    padding-right: 4px;
+}
+
+.line .right {
+    display: table-cell;
+    vertical-align: top;
     text-align: right;
-    flex-shrink: 0;
 }
 
-.item {
-    font-weight: normal;
+.quantity {
+    width: 25px;
 }
 
 .remote {
-    font-size: 9.5px;
+    font-size: 9px;
     text-align: left;
-    margin-top: -6px;
+    margin-top: -8px;
     margin-left: 5px;
 }
 
@@ -292,30 +256,29 @@ button:active {
     font-weight: bold;
 }
 
+#receiptStatus {
+    font-size: 9px;
+}
+
+/* THANK YOU */
+
 .thanks {
-    margin-top: 23px;
-    font-size: 10.5px;
+    font-size: 10px;
+    margin-top: 22px;
 }
 
 .heart {
     font-size: 27px;
-    margin: 13px 0;
+    margin: 12px 0;
 }
 
 /* BARCODE */
 
 .barcode {
-    height: 48px;
-    display: flex;
-    justify-content: center;
-    gap: 1px;
-    margin: 12px 15px 6px;
-}
-
-.barcode i {
     display: block;
-    height: 100%;
-    background: #30302b;
+    width: 88%;
+    height: 48px;
+    margin: 12px auto 6px;
 }
 
 .number {
@@ -326,44 +289,63 @@ button:active {
 .policy {
     font-size: 11px;
     font-weight: bold;
-    margin-top: 24px;
+    margin-top: 23px;
 }
 
-/* CONFIRMATION BUTTON */
+/* SERRATED PAPER EDGE */
 
-.confirm {
-    width: 250px;
-    max-width: 90%;
+.paper-edge {
+    width: 100%;
+    height: 8px;
+    background-color: #f8f6ed;
+    background-image:
+        linear-gradient(135deg, transparent 50%, #d6c9b9 50%),
+        linear-gradient(225deg, transparent 50%, #d6c9b9 50%);
+    background-size: 10px 10px;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+}
+
+/* =========================
+   CONFIRMATION
+========================= */
+
+#confirmButton {
+    display: none;
+    width: 88%;
+    max-width: 250px;
+    margin: 22px auto 0;
     background: #292929;
     color: #ffffff;
-    margin-top: 22px;
-    box-shadow: 0 4px 8px #0002;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
 
-/* RED CONFIRMATION STAMP */
+/* RED STAMP */
 
 .stamp {
     display: none;
     position: absolute;
-    top: 61%;
+    top: 62%;
     left: 7%;
     width: 86%;
-    border: 3px double #a32b30;
+    padding: 10px 2px;
+    border: 4px double #a32b30;
     border-radius: 4px;
+    background: rgba(255,255,255,0.35);
     color: #a32b30;
-    font-family: Arial, sans-serif;
-    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
     font-weight: 900;
-    padding: 10px 0;
-    background: rgba(255,255,255,0.4);
+    text-align: center;
     transform: rotate(-12deg);
-    opacity: 0.9;
+    -webkit-transform: rotate(-12deg);
     pointer-events: none;
 }
 
 .stamp.visible {
     display: block;
     animation: stampIn 0.45s ease-out forwards;
+    -webkit-animation: stampIn 0.45s ease-out forwards;
 }
 
 @keyframes stampIn {
@@ -383,44 +365,67 @@ button:active {
     }
 }
 
-/* REPLAY BUTTON */
+@-webkit-keyframes stampIn {
+    0% {
+        opacity: 0;
+        -webkit-transform: rotate(-12deg) scale(2);
+    }
 
-.replay {
+    100% {
+        opacity: 0.9;
+        -webkit-transform: rotate(-12deg) scale(1);
+    }
+}
+
+/* REPLAY */
+
+#replayButton {
+    display: none;
+    margin: 15px auto 0;
     background: transparent;
     color: #493a30;
     font-size: 12px;
-    margin-top: 15px;
 }
 
-[hidden] {
-    display: none !important;
-}
+/* MOBILE */
 
-/* MOBILE ADJUSTMENTS */
-
-@media (max-width: 360px) {
+@media screen and (max-width: 360px) {
 
     .scene {
-        padding: 30px 12px;
+        padding: 25px 12px 35px;
+    }
+
+    .machine {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .paper-feed {
+        width: 92%;
     }
 
     .receipt {
-        padding-left: 12px;
-        padding-right: 12px;
-        font-size: 10px;
+        padding-left: 11px;
+        padding-right: 11px;
+        font-size: 9.5px;
     }
 
     .logo {
-        font-size: 26px;
+        font-size: 25px;
     }
 
     .subtitle {
         letter-spacing: 1px;
     }
 
+    .stamp {
+        font-size: 16px;
+    }
+
 }
 
 </style>
+
 </head>
 
 <body>
@@ -437,15 +442,46 @@ button:active {
                 NEW ORDER #0016
             </div>
 
-            <small id="displaySub">
+            <div id="displaySub">
                 1 pending order
-            </small>
+            </div>
 
         </div>
 
-        <div class="keys" id="keys"></div>
+        <!-- KEYPAD -->
 
-        <button id="actionButton">
+        <div class="keys">
+
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key"></div>
+            <div class="key green"></div>
+
+        </div>
+
+        <button type="button" id="actionButton">
             Accept order
         </button>
 
@@ -453,9 +489,9 @@ button:active {
 
     </div>
 
-    <!-- PRINTED RECEIPT -->
+    <!-- RECEIPT -->
 
-    <div class="feed" id="feed">
+    <div class="paper-feed" id="paperFeed">
 
         <div class="receipt" id="receipt">
 
@@ -476,20 +512,22 @@ button:active {
             <div class="rule"></div>
 
             <div class="line">
-                <span>ITEM</span>
-                <span>QTY</span>
+                <span class="left">ITEM</span>
+                <span class="right quantity">QTY</span>
             </div>
 
             <div class="rule"></div>
 
-            <div class="line item">
-                <span>After Work Coffee</span>
-                <span>2</span>
+            <div class="line">
+                <span class="left">After Work Coffee</span>
+                <span class="right quantity">2</span>
             </div>
 
-            <div class="line item">
-                <span>Maestro Season 2, Ep 5&amp;6</span>
-                <span>2</span>
+            <div class="line">
+                <span class="left">
+                    Maestro Season 2, Ep 5&amp;6
+                </span>
+                <span class="right quantity">2</span>
             </div>
 
             <div class="remote">
@@ -499,18 +537,18 @@ button:active {
             <div class="rule"></div>
 
             <div class="line total">
-                <span>TOTAL:</span>
-                <span>QUALITY TIME</span>
+                <span class="left">TOTAL:</span>
+                <span class="right">QUALITY TIME</span>
             </div>
 
             <div class="line">
-                <span>PAYMENT:</span>
-                <span>DEBATABLE</span>
+                <span class="left">PAYMENT:</span>
+                <span class="right">DEBATABLE</span>
             </div>
 
             <div class="line">
-                <span>STATUS:</span>
-                <span id="receiptStatus">
+                <span class="left">STATUS:</span>
+                <span class="right" id="receiptStatus">
                     AWAITING CONFIRMATION
                 </span>
             </div>
@@ -522,10 +560,69 @@ button:active {
             </div>
 
             <div class="heart">
-                ♡
+                &#9825;
             </div>
 
-            <div class="barcode" id="barcode"></div>
+            <!-- DECORATIVE BARCODE -->
+
+            <svg
+                class="barcode"
+                viewBox="0 0 200 48"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg">
+
+                <g fill="#30302b">
+
+                    <rect x="0" y="0" width="3" height="48"/>
+                    <rect x="5" y="0" width="1" height="48"/>
+                    <rect x="8" y="0" width="4" height="48"/>
+                    <rect x="14" y="0" width="2" height="48"/>
+                    <rect x="18" y="0" width="1" height="48"/>
+                    <rect x="21" y="0" width="3" height="48"/>
+                    <rect x="26" y="0" width="2" height="48"/>
+                    <rect x="30" y="0" width="4" height="48"/>
+                    <rect x="36" y="0" width="1" height="48"/>
+                    <rect x="39" y="0" width="3" height="48"/>
+                    <rect x="44" y="0" width="2" height="48"/>
+                    <rect x="48" y="0" width="1" height="48"/>
+                    <rect x="51" y="0" width="4" height="48"/>
+                    <rect x="57" y="0" width="2" height="48"/>
+                    <rect x="61" y="0" width="3" height="48"/>
+                    <rect x="66" y="0" width="1" height="48"/>
+                    <rect x="69" y="0" width="2" height="48"/>
+                    <rect x="73" y="0" width="4" height="48"/>
+                    <rect x="79" y="0" width="1" height="48"/>
+                    <rect x="82" y="0" width="3" height="48"/>
+                    <rect x="87" y="0" width="2" height="48"/>
+                    <rect x="91" y="0" width="4" height="48"/>
+                    <rect x="97" y="0" width="1" height="48"/>
+                    <rect x="100" y="0" width="2" height="48"/>
+                    <rect x="104" y="0" width="4" height="48"/>
+                    <rect x="110" y="0" width="1" height="48"/>
+                    <rect x="113" y="0" width="3" height="48"/>
+                    <rect x="118" y="0" width="2" height="48"/>
+                    <rect x="122" y="0" width="1" height="48"/>
+                    <rect x="125" y="0" width="4" height="48"/>
+                    <rect x="131" y="0" width="2" height="48"/>
+                    <rect x="135" y="0" width="3" height="48"/>
+                    <rect x="140" y="0" width="1" height="48"/>
+                    <rect x="143" y="0" width="4" height="48"/>
+                    <rect x="149" y="0" width="2" height="48"/>
+                    <rect x="153" y="0" width="1" height="48"/>
+                    <rect x="156" y="0" width="3" height="48"/>
+                    <rect x="161" y="0" width="2" height="48"/>
+                    <rect x="165" y="0" width="4" height="48"/>
+                    <rect x="171" y="0" width="1" height="48"/>
+                    <rect x="174" y="0" width="3" height="48"/>
+                    <rect x="179" y="0" width="2" height="48"/>
+                    <rect x="183" y="0" width="4" height="48"/>
+                    <rect x="189" y="0" width="1" height="48"/>
+                    <rect x="192" y="0" width="3" height="48"/>
+                    <rect x="197" y="0" width="3" height="48"/>
+
+                </g>
+
+            </svg>
 
             <div class="number">
                 16122026
@@ -541,258 +638,254 @@ button:active {
 
         </div>
 
+        <div class="paper-edge"></div>
+
     </div>
 
-    <!-- CONFIRMATION -->
+    <!-- CONFIRMATION BUTTON -->
 
-    <button class="confirm" id="confirmButton" hidden>
+    <button type="button" id="confirmButton">
         Confirm order
     </button>
 
-    <button class="replay" id="replayButton" hidden>
-        ↻ Replay
+    <button type="button" id="replayButton">
+        &#8635; Replay
     </button>
 
 </div>
 
 <script>
 
-/* ELEMENTS */
+(function () {
 
-const keys = document.getElementById("keys");
-const barcode = document.getElementById("barcode");
+    "use strict";
 
-const actionButton =
-    document.getElementById("actionButton");
+    var stage = 0;
+    var printingTimer = null;
 
-const confirmButton =
-    document.getElementById("confirmButton");
+    var actionButton =
+        document.getElementById("actionButton");
 
-const replayButton =
-    document.getElementById("replayButton");
+    var confirmButton =
+        document.getElementById("confirmButton");
 
-const displayStatus =
-    document.getElementById("displayStatus");
+    var replayButton =
+        document.getElementById("replayButton");
 
-const displaySub =
-    document.getElementById("displaySub");
+    var displayStatus =
+        document.getElementById("displayStatus");
 
-const receiptStatus =
-    document.getElementById("receiptStatus");
+    var displaySub =
+        document.getElementById("displaySub");
 
-const feed = document.getElementById("feed");
-const receipt = document.getElementById("receipt");
-const stamp = document.getElementById("stamp");
+    var receiptStatus =
+        document.getElementById("receiptStatus");
 
-let stage = 0;
+    var paperFeed =
+        document.getElementById("paperFeed");
 
-/* CREATE CASH REGISTER KEYS */
+    var receipt =
+        document.getElementById("receipt");
 
-for (let i = 0; i < 24; i++) {
+    var stamp =
+        document.getElementById("stamp");
 
-    const key = document.createElement("div");
+    /* ACCEPT ORDER */
 
-    key.className = "key";
+    actionButton.onclick = function () {
 
-    keys.appendChild(key);
+        if (stage === 0) {
 
-}
+            stage = 1;
 
-/* CREATE DECORATIVE BARCODE */
+            displayStatus.textContent =
+                "ORDER ACCEPTED";
 
-for (let i = 0; i < 76; i++) {
+            displaySub.textContent =
+                "Ready to print";
 
-    const bar = document.createElement("i");
+            actionButton.textContent =
+                "Print receipt";
 
-    let width;
-
-    if (i % 7 === 0) {
-        width = 2.3;
-    } else if (i % 3 === 0) {
-        width = 0.8;
-    } else {
-        width = 1.6;
-    }
-
-    bar.style.width = width + "px";
-
-    barcode.appendChild(bar);
-
-}
-
-/* ACCEPT ORDER */
-
-actionButton.addEventListener("click", function () {
-
-    if (stage === 0) {
-
-        stage = 1;
-
-        displayStatus.textContent = "ORDER ACCEPTED";
-        displaySub.textContent = "Ready to print";
-
-        actionButton.textContent = "Print receipt";
-
-        return;
-
-    }
-
-    if (stage === 1) {
-
-        printReceipt();
-
-    }
-
-});
-
-/* PRINTING ANIMATION */
-
-function printReceipt() {
-
-    if (stage !== 1) return;
-
-    stage = 2;
-
-    actionButton.disabled = true;
-    actionButton.textContent = "Printing...";
-
-    displayStatus.textContent = "PRINTING...";
-    displaySub.textContent = "Please wait";
-
-    const paperHeight = receipt.offsetHeight;
-
-    const duration = 6500;
-
-    const startTime = performance.now();
-
-    function animate(currentTime) {
-
-        const elapsed = currentTime - startTime;
-
-        const progress = Math.min(
-            elapsed / duration,
-            1
-        );
-
-        feed.style.height =
-            (paperHeight * progress) + "px";
-
-        receipt.style.transform =
-            "translateY(" +
-            (-100 + 100 * progress) +
-            "%)";
-
-        if (progress < 1) {
-
-            requestAnimationFrame(animate);
-
-        } else {
-
-            finishPrinting();
+            return;
 
         }
 
+        if (stage === 1) {
+
+            printReceipt();
+
+        }
+
+    };
+
+    /* PRINT RECEIPT */
+
+    function printReceipt() {
+
+        if (stage !== 1) {
+
+            return;
+
+        }
+
+        stage = 2;
+
+        actionButton.disabled = true;
+
+        actionButton.textContent =
+            "Printing...";
+
+        displayStatus.textContent =
+            "PRINTING...";
+
+        displaySub.textContent =
+            "Please wait";
+
+        var fullHeight = receipt.offsetHeight + 8;
+
+        paperFeed.style.transition =
+            "height 6.5s linear";
+
+        paperFeed.style.webkitTransition =
+            "height 6.5s linear";
+
+        paperFeed.style.height = "0px";
+
+        /* Force the browser to calculate layout */
+
+        void paperFeed.offsetHeight;
+
+        /* Slowly reveal the paper */
+
+        window.setTimeout(function () {
+
+            paperFeed.style.height =
+                fullHeight + "px";
+
+        }, 50);
+
+        printingTimer = window.setTimeout(function () {
+
+            finishPrinting();
+
+        }, 6600);
+
     }
 
-    requestAnimationFrame(animate);
+    /* FINISH PRINTING */
 
-}
+    function finishPrinting() {
 
-/* PRINTING COMPLETE */
+        stage = 3;
 
-function finishPrinting() {
+        paperFeed.style.transition = "none";
 
-    stage = 3;
+        paperFeed.style.webkitTransition = "none";
 
-    feed.style.height = receipt.offsetHeight + "px";
+        paperFeed.style.height = "auto";
 
-    receipt.style.transform = "translateY(0)";
+        displayStatus.textContent =
+            "PRINTING COMPLETE";
 
-    displayStatus.textContent = "PRINTING COMPLETE";
+        displaySub.textContent =
+            "Awaiting confirmation";
 
-    displaySub.textContent = "Awaiting confirmation";
+        actionButton.textContent =
+            "Receipt printed";
 
-    actionButton.textContent = "Receipt printed";
+        confirmButton.style.display =
+            "block";
 
-    confirmButton.hidden = false;
+    }
 
-    setTimeout(function () {
+    /* CONFIRM ORDER */
 
-        confirmButton.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
+    confirmButton.onclick = function () {
 
-    }, 200);
+        if (stage !== 3) {
 
-}
+            return;
 
-/* CONFIRM COFFEE DATE */
+        }
 
-confirmButton.addEventListener("click", function () {
+        stage = 4;
 
-    if (stage !== 3) return;
+        receiptStatus.textContent =
+            "CONFIRMED";
 
-    stage = 4;
+        displayStatus.textContent =
+            "DATE CONFIRMED";
 
-    receiptStatus.textContent = "CONFIRMED";
+        displaySub.textContent =
+            "Order confirmed";
 
-    displayStatus.textContent = "DATE CONFIRMED";
+        stamp.className =
+            "stamp visible";
 
-    displaySub.textContent = "Order confirmed";
+        confirmButton.style.display =
+            "none";
 
-    stamp.classList.add("visible");
+        replayButton.style.display =
+            "block";
 
-    confirmButton.hidden = true;
+    };
 
-    replayButton.hidden = false;
+    /* REPLAY */
 
-});
+    replayButton.onclick = function () {
 
-/* RESET */
+        window.clearTimeout(printingTimer);
 
-replayButton.addEventListener("click", function () {
+        stage = 0;
 
-    stage = 0;
+        paperFeed.style.transition = "none";
 
-    feed.style.height = "0px";
+        paperFeed.style.webkitTransition = "none";
 
-    receipt.style.transform = "translateY(-100%)";
+        paperFeed.style.height = "0px";
 
-    receiptStatus.textContent = "AWAITING CONFIRMATION";
+        receiptStatus.textContent =
+            "AWAITING CONFIRMATION";
 
-    stamp.classList.remove("visible");
+        stamp.className =
+            "stamp";
 
-    displayStatus.textContent = "NEW ORDER #0016";
+        displayStatus.textContent =
+            "NEW ORDER #0016";
 
-    displaySub.textContent = "1 pending order";
+        displaySub.textContent =
+            "1 pending order";
 
-    actionButton.disabled = false;
+        actionButton.disabled = false;
 
-    actionButton.textContent = "Accept order";
+        actionButton.textContent =
+            "Accept order";
 
-    confirmButton.hidden = true;
+        confirmButton.style.display =
+            "none";
 
-    replayButton.hidden = true;
+        replayButton.style.display =
+            "none";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+        window.scrollTo(0, 0);
+
+    };
+
+    /* HANDLE SCREEN ROTATION */
+
+    window.addEventListener("resize", function () {
+
+        if (stage === 2) {
+
+            paperFeed.style.height =
+                (receipt.offsetHeight + 8) + "px";
+
+        }
+
     });
 
-});
-
-/* RESPONSIVE RECEIPT HEIGHT */
-
-window.addEventListener("resize", function () {
-
-    if (stage >= 3) {
-
-        feed.style.height = receipt.offsetHeight + "px";
-
-    }
-
-});
+})();
 
 </script>
 
