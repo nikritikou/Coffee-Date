@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coffee Date</title>
+
+<style>
+ * { box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #d6c9b9;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    color: #292929;
+}
+
+.scene {
+    width: 100%;
+    max-width: 440px;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* CASH REGISTER /
+
+.machine {
+    position: relative;
+    z-index: 10;
+    width: 320px;
+    max-width: 100%;
+    padding: 20px 17px 12px;
+    border-radius: 20px 20px 10px 10px;
+    background: linear-gradient(
+        145deg,
+        #454545,
+        #242424
+    );
+    box-shadow:
+        0 8px 0 #181818,
+        0 15px 25px rgba(0,0,0,0.22);
+}
+
+/ DIGITAL DISPLAY /
+
+.screen {
+    background: #142a20;
+    border: 6px solid #191919;
+    border-radius: 8px;
+    padding: 20px 5px;
+    text-align: center;
+    color: #9ce6ac;
+    font-family: "Courier New", monospace;
+    box-shadow: inset 0 3px 12px #0008;
+}
+
+#displayStatus {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 7px #9ce6ac66;
+}
+
+#displaySub {
+    display: block;
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+/ REGISTER KEYPAD /
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin: 22px 0;
+}
+
+.key {
+    height: 19px;
+    border-radius: 4px;
+    background: linear-gradient(
+        #666666,
+        #454545
+    );
+    box-shadow: 0 3px 1px #171717;
+}
+
+.key:nth-child(24) {
+    background: linear-gradient(
+        #8da78f,
+        #57735c
+    );
+}
+
+/ BUTTONS /
+
+button {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 14px;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#actionButton {
+    width: 100%;
+    background: #deded9;
+    color: #292929;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 0 #92928d;
+}
+
+#actionButton:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/ PRINTER SLOT /
+
+.slot {
+    height: 12px;
+    background: #080808;
+    border-radius: 4px;
+    border-bottom: 2px solid #555;
+    box-shadow: inset 0 3px 6px #000;
+}
+
+/ PAPER FEED /
+
+.feed {
+    position: relative;
+    width: 280px;
+    max-width: 90%;
+    height: 0;
+    overflow: hidden;
+    margin-top: -12px;
+}
+
+/ RECEIPT PAPER /
+
+.receipt {
+    position: relative;
+    width: 100%;
+    padding: 30px 15px 30px;
+    color: #363630;
+    background: linear-gradient(
+        90deg,
+        #e9e6db 0%,
+        #fcfaf1 7%,
+        #f8f6ed 92%,
+        #e5e2d8 100%
+    );
+
+    font-family: "Courier New", monospace;
+    font-size: 10.5px;
+    text-align: center;
+
+    transform: translateY(-100%);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 99%,
+        98% 100%,
+        96% 99%,
+        94% 100%,
+        92% 99%,
+        90% 100%,
+        88% 99%,
+        86% 100%,
+        84% 99%,
+        82% 100%,
+        80% 99%,
+        78% 100%,
+        76% 99%,
+        74% 100%,
+        72% 99%,
+        70% 100%,
+        68% 99%,
+        66% 100%,
+        64% 99%,
+        62% 100%,
+        60% 99%,
+        58% 100%,
+        56% 99%,
+        54% 100%,
+        52% 99%,
+        50% 100%,
+        48% 99%,
+        46% 100%,
+        44% 99%,
+        42% 100%,
+        40% 99%,
+        38% 100%,
+        36% 99%,
+        34% 100%,
+        32% 99%,
+        30% 100%,
+        28% 99%,
+        26% 100%,
+        24% 99%,
+        22% 100%,
+        20% 99%,
+        18% 100%,
+        16% 99%,
+        14% 100%,
+        12% 99%,
+        10% 100%,
+        8% 99%,
+        6% 100%,
+        4% 99%,
+        2% 100%,
+        0 99%
+    );
+}
+
+/ RECEIPT LOGO /
+
+.logo {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+}
+
+.subtitle {
+    font-size: 10.5px;
+    letter-spacing: 1.8px;
+    margin-top: 7px;
+}
+
+.date {
+    font-size: 10.5px;
+    line-height: 1.8;
+    margin-top: 19px;
+}
+
+/ RECEIPT DETAILS /
+
+.rule {
+    border-top: 1px dashed #555;
+    margin: 13px 0;
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 5px;
+    text-align: left;
+    margin: 12px 0;
+}
+
+.line span:last-child {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.item {
+    font-weight: normal;
+}
+
+.remote {
+    font-size: 9.5px;
+    text-align: left;
+    margin-top: -6px;
+    margin-left: 5px;
+}
+
+.total {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.thanks {
+    margin-top: 23px;
+    font-size: 10.5px;
+}
+
+.heart {
+    font-size: 27px;
+    margin: 13px 0;
+}
+
+/ BARCODE /
+
+.barcode {
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    gap: 1px;
+    margin: 12px 15px 6px;
+}
+
+.barcode i {
+    display: block;
+    height: 100%;
+    background: #30302b;
+}
+
+.number {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.policy {
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 24px;
+}
+
+/ CONFIRMATION BUTTON /
+
+.confirm {
+    width: 250px;
+    max-width: 90%;
+    background: #292929;
+    color: #ffffff;
+    margin-top: 22px;
+    box-shadow: 0 4px 8px #0002;
+}
+
+/ RED CONFIRMATION STAMP /
+
+.stamp {
+    display: none;
+    position: absolute;
+    top: 61%;
+    left: 7%;
+    width: 86%;
+    border: 3px double #a32b30;
+    border-radius: 4px;
+    color: #a32b30;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 10px 0;
+    background: rgba(255,255,255,0.4);
+    transform: rotate(-12deg);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.stamp.visible {
+    display: block;
+    animation: stampIn 0.45s ease-out forwards;
+}
+
+@keyframes stampIn {
+    0% {
+        opacity: 0;
+        transform: rotate(-12deg) scale(2);
+    }
+
+    70% {
+        opacity: 1;
+        transform: rotate(-12deg) scale(0.95);
+    }
+
+    100% {
+        opacity: 0.9;
+        transform: rotate(-12deg) scale(1);
+    }
+}
+
+/ REPLAY BUTTON /
+
+.replay {
+    background: transparent;
+    color: #493a30;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/ MOBILE ADJUSTMENTS */
+
+@media (max-width: 360px) {
+
+    .scene {
+        padding: 30px 12px;
+    }
+
+    .receipt {
+        padding-left: 12px;
+        padding-right: 12px;
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        letter-spacing: 1px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <!-- CASH REGISTER -->
+
+    <div class="machine">
+
+        <div class="screen">
+
+            <div id="displayStatus">
+                NEW ORDER #0016
+            </div>
+
+            <small id="displaySub">
+                1 pending order
+            </small>
+
+        </div>
+
+        <div class="k
